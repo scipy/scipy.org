@@ -3,11 +3,11 @@ type = 'card'
 classcard = 'text-center'
 body = '''
 {{< image
-    src="https://avatars.githubusercontent.com/u/57562633?u=18373b73b2a525bb643839433e3d1ea605a7c88b&v=4"
-    alt="Avatar of Martin Schuck"
+    src="https://avatars.githubusercontent.com/u/77720426?u=7da051123e2228f8571f4506ccd5de9d02c3d6d4&v=4"
+    alt="Avatar of Aadya Chinubhai"
 >}}
-Martin Schuck'''
-link = 'https://github.com/amacati'
+Aadya Chinubhai'''
+link = 'https://github.com/aadya940'
 
 [[item]]
 type = 'card'
@@ -19,17 +19,6 @@ body = '''
 >}}
 Anirudh Dagar'''
 link = 'https://github.com/AnirudhDagar'
-
-[[item]]
-type = 'card'
-classcard = 'text-center'
-body = '''
-{{< image
-    src="https://avatars.githubusercontent.com/u/100433776?v=4"
-    alt="Avatar of BasilLiekens"
->}}
-BasilLiekens'''
-link = 'https://github.com/BasilLiekens'
 
 [[item]]
 type = 'card'

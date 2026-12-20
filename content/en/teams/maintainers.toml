@@ -3,6 +3,17 @@ type = 'card'
 classcard = 'text-center'
 body = '''
 {{< image
+    src="https://avatars.githubusercontent.com/u/57562633?u=18373b73b2a525bb643839433e3d1ea605a7c88b&v=4"
+    alt="Avatar of Martin Schuck"
+>}}
+Martin Schuck'''
+link = 'https://github.com/amacati'
+
+[[item]]
+type = 'card'
+classcard = 'text-center'
+body = '''
+{{< image
     src="https://avatars.githubusercontent.com/u/702934?u=a026c1b1117981cea46e56ba562f3e80dfa71329&v=4"
     alt="Avatar of Andrew Nelson"
 >}}
@@ -19,6 +30,17 @@ body = '''
 >}}
 Atsushi Sakai'''
 link = 'https://github.com/AtsushiSakai'
+
+[[item]]
+type = 'card'
+classcard = 'text-center'
+body = '''
+{{< image
+    src="https://avatars.githubusercontent.com/u/100433776?u=5f6bf8c3f1797f8a014cef56c61e08cc1aa48223&v=4"
+    alt="Avatar of Basil Liekens"
+>}}
+Basil Liekens'''
+link = 'https://github.com/BasilLiekens'
 
 [[item]]
 type = 'card'
@@ -157,7 +179,7 @@ type = 'card'
 classcard = 'text-center'
 body = '''
 {{< image
-    src="https://avatars.githubusercontent.com/u/2365790?v=4"
+    src="https://avatars.githubusercontent.com/u/2365790?u=234ed0056e7908a6e751d24ff4870b1df032c33b&v=4"
     alt="Avatar of Eric Larson"
 >}}
 Eric Larson'''
