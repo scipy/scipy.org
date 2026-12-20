@@ -1,0 +1,65 @@
+# Install the git hooks via
+# pixi run pre-commit-install
+
+lefthook: pixi run --no-progress --environment=lint --frozen lefthook
+no_auto_install: true
+
+templates:
+  run: run --quiet --no-progress --environment=lint --frozen
+
+colors: true
+
+output:
+  - meta # Print lefthook version
+  - summary # Print summary block (successful and failed steps)
+  - empty_summary # Print summary heading when there are no steps to run
+  - skips # Print "skip" (i.e. no files matched)
+
+pre-commit:
+  jobs:
+    # Read-only checks
+    - name: check-added-large-files
+      run: pixi {run} check-added-large-files {staged_files}
+    - name: check-case-conflict
+      run: pixi {run} check-case-conflict {staged_files}
+    - name: check-json
+      glob: "*.json"
+      run: pixi {run} check-json {staged_files}
+    - name: check-yaml
+      glob: "*.{yml,yaml}"
+      run: pixi {run} check-yaml --allow-multiple-documents {staged_files}
+    - name: check-ast
+      glob: "*.py"
+      run: pixi {run} check-ast {staged_files}
+    - name: check-builtin-literals
+      glob: "*.py"
+      run: pixi {run} check-builtin-literals {staged_files}
+    - name: debug-statements
+      glob: "*.py"
+      run: pixi {run} debug-statement-hook {staged_files}
+
+    # Fixers (run sequentially, since they may touch the same files)
+    - name: end-of-file-fixer
+      file_types: text
+      stage_fixed: true
+      run: pixi {run} end-of-file-fixer {staged_files}
+    - name: mixed-line-ending
+      file_types: text
+      stage_fixed: true
+      run: pixi {run} mixed-line-ending {staged_files}
+    - name: trailing-whitespace
+      file_types: text
+      stage_fixed: true
+      run: pixi {run} trailing-whitespace-fixer {staged_files}
+    - name: ruff-check
+      glob: "*.py"
+      stage_fixed: true
+      run: pixi {run} ruff check --fix --select UP --target-version py38 {staged_files}
+    - name: ruff-format
+      glob: "*.py"
+      stage_fixed: true
+      run: pixi {run} ruff format {staged_files}
+    - name: prettier
+      glob: "*.{css,html,md,yml,yaml}"
+      stage_fixed: true
+      run: pixi {run} prettier --write --prose-wrap=preserve {staged_files}

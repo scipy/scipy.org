@@ -20,6 +20,21 @@ automatically on edits:
 pixi run serve
 ```
 
+## Linting
+
+Linters and formatters are run with [lefthook](https://lefthook.dev).
+To run them on all files:
+
+```
+pixi run lint
+```
+
+To install them as a git pre-commit hook:
+
+```
+pixi run pre-commit-install
+```
+
 ## Team lists
 
 To update the teams, the `team_query.py` provided by the theme is used.

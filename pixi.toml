@@ -5,7 +5,6 @@ name = "scipy.org"
 platforms = ["osx-arm64", "linux-64", "linux-aarch64", "win-64"]
 
 [tasks]
-lint = "pre-commit run --all-files"
 build = {
   description = "Build the site",
   cmd = "make html",
@@ -26,4 +25,22 @@ hugo = "*"
 dart-sass = "*"
 pyyaml = "*"
 requests = "*"
-pre-commit = "*"
+
+[feature.lint.dependencies]
+lefthook = "*"
+pre-commit-hooks = "*"
+ruff = "*"
+prettier = "*"
+
+[feature.lint.tasks]
+lint = {
+  cmd = "lefthook run pre-commit --all-files --force",
+  description = "Run all linters and formatters",
+}
+pre-commit-install = {
+  cmd = "lefthook install",
+  description = "Install pre-commit git hooks",
+}
+
+[environments]
+lint = { features = ["lint"], no-default-feature = true }

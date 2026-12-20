@@ -6,10 +6,17 @@ permissions:
   contents: read
 
 jobs:
-  pre-commit:
+  lint:
     name: Linting
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-      - uses: pre-commit/action@v3.0.1
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.10.2
+        with:
+          environments: lint
+      - name: Run linters and formatters
+        run: pixi run lint
+      - name: Check for changes made by formatters
+        run: git diff --exit-code
